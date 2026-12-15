@@ -18,8 +18,8 @@ body{margin:0;position:fixed;inset:0;overflow:hidden;font:400 16px Roboto,sans-s
 a{color:inherit;text-decoration:none}
 button,input{font-family:Roboto,sans-serif}
 #st{position:absolute;visibility:hidden;height:env(safe-area-inset-top,0px)}
-#bg{position:fixed;z-index:1;background:url(home.jpg?v=2) center/100% 100% no-repeat}
-.hs{position:absolute;height:5.3%;border-radius:32px}
+#bg{position:fixed;z-index:1;background:url(home.jpg?v=3) center/100% 100% no-repeat}
+.hs{position:absolute;height:5.2%;border-radius:32px}
 .debug .hs{outline:2px solid #0f0}
 #app{position:fixed;z-index:2;left:0;right:0;top:var(--sh,0);bottom:var(--bh,70px);max-width:520px;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:24px;background:linear-gradient(rgba(26,18,13,0),rgba(26,18,13,.97) 160px)}
 #app::before{content:"";display:block;height:34px}
@@ -77,7 +77,7 @@ body:not(.back) #bk{opacity:.3;pointer-events:none}
 <script>
 const ROOT_NAME='Dove Music Library';let ROOT=''; // found by name in Drive after sign-in, then cached
 const CATS=['Albums','Singles and EPs','AI','Soundtracks','Descendants','Liv and Maddie','Compilations','Other'];
-const HS=[['Albums',5.3,61.5,43.4],['Singles and EPs',51.3,61.5,43.3],['AI',5.3,68.0,43.4],['Soundtracks',51.3,68.0,43.3],['Descendants',5.3,74.5,43.4],['Liv and Maddie',51.3,74.5,43.3],['Compilations',5.3,81.1,43.4],['Other',51.3,81.1,43.3]],RATIO=1320/2640;
+const HS=[['Albums',5.4,65.3,43.3],['Singles and EPs',51.3,65.3,43.2],['AI',5.4,71.8,43.3],['Soundtracks',51.3,71.8,43.2],['Descendants',5.4,78.3,43.3],['Liv and Maddie',51.3,78.3,43.2],['Compilations',5.4,84.9,43.3],['Other',51.3,84.9,43.2]],RATIO=1320/2640;
 const D='https://www.googleapis.com/drive/v3/files',FOLDER='application/vnd.google-apps.folder',SD='&supportsAllDrives=true';
 const $=s=>document.querySelector(s),app=$('#app'),bg=$('#bg'),ls=localStorage,enc=encodeURIComponent;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -92,7 +92,7 @@ let token=ls.bt,exp=+ls.be||0,tc;
 document.body.classList.toggle('debug',/debug/.test(location.search));
 
 // ---- Layout: full design fitted to the screen on every page ----
-function fit(){const bh=$('#bar').offsetHeight,V=innerHeight-$('#nav').offsetHeight,K=.885,P=.02,r=document.documentElement.style;
+function fit(){const bh=$('#bar').offsetHeight,V=innerHeight-$('#nav').offsetHeight,K=.92,P=.02,r=document.documentElement.style;
  let w=innerWidth,h=w/RATIO,top=0; // fill the width, crop the bottom; keep the title and all 8 buttons visible
  if(h<V){h=V;w=h*RATIO}
  else if(K*h>V){const d=K*h-V;if(d<=P*h)top=-d;else{h=V/(K-P);w=h*RATIO;top=-P*h}}
@@ -222,6 +222,6 @@ async function search(){
 let cur=location.hash,BK=0;const SC=new Map();
 $('#bk').onclick=()=>{BK=1;history.length>1?history.back():location.hash='#/library'};
 function route(){view().then(()=>{if(BK&&SC.has(location.hash))app.scrollTop=SC.get(location.hash);BK=0}).catch(e=>e==='auth'?signinUI():msg(esc(e.message||e)))}
-['home','inner'].forEach(n=>new Image().src=n+'.jpg?v=2');
+['home','inner'].forEach(n=>new Image().src=n+'.jpg?v=3');
 addEventListener('hashchange',()=>{SC.set(cur,app.scrollTop);cur=location.hash;route()});route();
 </script></body></html>
